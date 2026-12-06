@@ -50,3 +50,17 @@ Limits
 The traffic is made up, the feature set is small, and each device type appears in both the training and test data. The results do not show how the model would work on real devices. Shared model updates can also leak information, so this test is not a privacy guarantee.
 
 See the [project overview](docs/PROJECT_OVERVIEW.md), [learning guide](docs/LEARNING_GUIDE.md), and [walkthrough](docs/PROJECT_WALKTHROUGH.md).
+
+Repeat the experiment
+
+Run both methods with five different data seeds. Each run uses the same test
+data for both methods, including a separate test after normal traffic changes.
+
+```sh
+python -m experiments.repeat --seeds 0 1 2 3 4 > repeated-results.json
+```
+
+The report keeps every seed and result. It also gives the mean, sample standard
+deviation, minimum, and maximum for each score. These describe variation in
+generated traffic. Testing on independently collected traffic is still needed
+to measure real-world performance.
