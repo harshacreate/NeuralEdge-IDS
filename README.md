@@ -64,3 +64,7 @@ The report keeps every seed and result. It also gives the mean, sample standard
 deviation, minimum, and maximum for each score. These describe variation in
 generated traffic. Testing on independently collected traffic is still needed
 to measure real-world performance.
+
+Evaluation guide
+
+See the [evaluation guide](docs/evaluation-guide.md) for a repeatable check, result interpretation, and limitations.

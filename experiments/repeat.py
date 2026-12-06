@@ -19,6 +19,15 @@ def summarize(values):
     }
 
 
+def paired_differences(runs, condition, metric):
+    """Compare models on matching data seeds; positive means federated is higher."""
+    return summarize([
+        item["result"]["federated"][condition][metric]
+        - item["result"]["centralized"][condition][metric]
+        for item in runs
+    ])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seeds", type=int, nargs="+", default=list(range(5)))
@@ -41,6 +50,13 @@ def main():
         "note": "Variation across seeds measures this simulation only.",
         "runs": runs,
         "summary": summary,
+        "paired_federated_minus_centralized": {
+            condition: {
+                metric: paired_differences(runs, condition, metric)
+                for metric in METRICS
+            }
+            for condition in ("in_distribution", "under_drift")
+        },
     }, indent=2))
 
 
