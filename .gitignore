@@ -5,3 +5,14 @@ __pycache__/
 venv/
 out/
 .DS_Store
+
+.coverage
+coverage.xml
+*.sqlite3
+.env
+.env.*
+!.env.example
+*.log
+*.key
+*.pem
+SESSION_HANDOFF.md
