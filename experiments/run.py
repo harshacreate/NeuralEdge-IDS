@@ -22,6 +22,13 @@ from ids.federated import centralized_comm_cost, train_federated
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def nonnegative_seed(value: str) -> int:
+    seed = int(value)
+    if seed < 0:
+        raise argparse.ArgumentTypeError("seeds must be nonnegative")
+    return seed
+
+
 def run(seed: int = 0) -> Dict:
     # Sample traffic with the same pattern as the training data.
     full = make_dataset(n_per_device=500, attack_fraction=0.3, drift=0.0, seed=seed)
@@ -125,7 +132,7 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description="Compare centralized vs federated IoT IDS.")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--plot", action="store_true")
-    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--seed", type=nonnegative_seed, default=0)
     args = ap.parse_args(argv)
 
     result = run(seed=args.seed)

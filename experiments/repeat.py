@@ -3,7 +3,7 @@ import argparse
 import json
 import statistics
 
-from experiments.run import run
+from experiments.run import nonnegative_seed, run
 
 METRICS = ("detection_rate", "false_alarm_rate", "precision", "f1")
 
@@ -30,7 +30,7 @@ def paired_differences(runs, condition, metric):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--seeds", type=int, nargs="+", default=list(range(5)))
+    parser.add_argument("--seeds", type=nonnegative_seed, nargs="+", default=list(range(5)))
     args = parser.parse_args()
     if len(set(args.seeds)) != len(args.seeds) or len(args.seeds) < 2:
         parser.error("Provide at least two different seeds.")
